@@ -1,0 +1,29 @@
+package tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+
+public class BasicAssertionTest extends BaseTest {
+
+    @Test
+    public void verifyWikipediaHomePage() {
+        driver.get("https://www.wikipedia.org/");
+
+        String title = driver.getTitle();
+        Assert.assertTrue(title.contains("Wikipedia"), "Title does not match");
+
+        // 1. Search input box
+        WebElement searchInput = driver.findElement(By.id("searchInput"));
+        Assert.assertTrue(searchInput.isDisplayed(), "Search input is not visible");
+
+        // 2. Search button
+        WebElement searchButton = driver.findElement(By.xpath("//button[@type='submit']"));
+        Assert.assertTrue(searchButton.isDisplayed(), "Search button is not visible");
+
+        // 3. Main heading/logo
+        WebElement heading = driver.findElement(By.className("central-textlogo"));
+        Assert.assertTrue(heading.isDisplayed(), "Main heading/logo not visible");
+    }
+}
